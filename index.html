@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GITH. — Premium Streetwear</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --dark: #1a1a1a;
+      --mid: #2e2e2e;
+      --muted: #666666;
+      --light: #c8c8c8;
+      --white: #f5f4f0;
+      --accent: #e8d5a3;
+      --accent-dark: #c4a96b;
+      --red: #d64e4e;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 4px;
+      --radius-lg: 10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── ANNOUNCEMENT BAR ─── */
+    .announcement {
+      background: var(--accent);
+      color: var(--black);
+      text-align: center;
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* ─── HEADER ─── */
+    header {
+      background: var(--off-black);
+      border-bottom: 1px solid var(--mid);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 42px;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-decoration: none;
+      line-height: 1;
+    }
+    .logo span { color: var(--accent); }
+
+    nav ul {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--dark);
+      border: 1px solid var(--mid);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 0 4px 0 14px;
+    }
+    .search-wrap input {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 13px;
+      width: 170px;
+      outline: none;
+      padding: 7px 0;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap button {
+      background: none;
+      border: none;
+      color: var(--light);
+      cursor: pointer;
+      font-size: 15px;
+      padding: 6px 10px;
+      transition: color 0.2s;
+    }
+    .search-wrap button:hover { color: var(--accent); }
+
+    .cart-btn {
+      background: var(--accent);
+      color: var(--black);
+      border: none;
+      border-radius: var(--radius);
+      padding: 8px 16px;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+    .cart-btn:hover { background: var(--accent-dark); }
+    .cart-count {
+      background: var(--black);
+      color: var(--accent);
+      border-radius: 999px;
+      min-width: 20px;
+      height: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    .auth-links {
+      display: flex;
+      gap: 10px;
+    }
+    .auth-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .auth-links a:hover { color: var(--accent); }
+    .auth-links .divider { color: var(--mid); }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--off-black);
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--mid);
+    }
+    .hero::before {
+      content: 'GITH';
+      position: absolute;
+      font-family: var(--font-display);
+      font-size: clamp(200px, 30vw, 420px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,0.04);
+      user-select: none;
+      letter-spacing: -10px;
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .hero-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero h2 {
+      font-family: var(--font-display);
+      font-size: clamp(60px, 10vw, 120px);
+      line-height: 0.92;
+      color: var(--white);
+      margin-bottom: 24px;
+      letter-spacing: 2px;
+    }
+    .hero h2 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 400px;
+      margin: 0 auto 36px;
+      font-weight: 400;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--black);
+      padding: 14px 36px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .hero-cta:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+    /* ─── SECTION WRAPPER ─── */
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* ─── PRODUCTS SECTION ─── */
+    #Products {
+      padding: 80px 0;
+    }
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 72px;
+      line-height: 1;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+    .section-title span { color: var(--accent); }
+
+    /* ─── CATEGORY TABS ─── */
+    .category-tabs {
+      display: flex;
+      gap: 4px;
+      background: var(--dark);
+      padding: 4px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--mid);
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--white); }
+    .tab-btn.active {
+      background: var(--accent);
+      color: var(--black);
+    }
+
+    /* ─── PRODUCT GRID ─── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 2px;
+    }
+
+    .product-card {
+      background: var(--off-black);
+      border: 1px solid var(--mid);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      position: relative;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-dark);
+    }
+
+    .product-img-wrap {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      background: var(--dark);
+    }
+    .product-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--accent);
+      color: var(--black);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 3px;
+    }
+    .product-badge.new { background: var(--accent); }
+    .product-badge.hot { background: var(--red); color: var(--white); }
+
+    .product-info {
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--mid);
+    }
+    .product-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+    .product-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 12px;
+    }
+    .product-price {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      line-height: 1;
+    }
+    .add-btn {
+      background: var(--dark);
+      color: var(--white);
+      border: 1px solid var(--mid);
+      border-radius: var(--radius);
+      padding: 8px 14px;
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .add-btn:hover {
+      background: var(--accent);
+      color: var(--black);
+      border-color: var(--accent);
+    }
+    .add-btn.added {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ─── PLACEHOLDER ─── */
+    .empty-state {
+      grid-column: 1 / -1;
+      border: 1px dashed var(--mid);
+      border-radius: var(--radius-lg);
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--muted);
+    }
+    .empty-state .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.4; }
+    .empty-state p { font-size: 14px; }
+
+    /* ─── INFO SECTIONS ─── */
+    .info-strip {
+      border-top: 1px solid var(--mid);
+      border-bottom: 1px solid var(--mid);
+      background: var(--off-black);
+      padding: 60px 0;
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1px;
+      background: var(--mid);
+      border: 1px solid var(--mid);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .info-card {
+      background: var(--off-black);
+      padding: 40px 30px;
+      text-align: center;
+    }
+    .info-card .ic { font-size: 32px; margin-bottom: 14px; }
+    .info-card h3 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--white);
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+    .info-card p {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 400;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--off-black);
+      border-top: 1px solid var(--mid);
+      padding: 60px 40px 30px;
+    }
+    .footer-top {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid var(--mid);
+    }
+    .footer-brand .logo { display: block; margin-bottom: 14px; }
+    .footer-brand p { color: var(--muted); font-size: 13px; max-width: 260px; font-weight: 400; }
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 8px; }
+    .footer-col a { color: var(--light); text-decoration: none; font-size: 14px; transition: color 0.2s; }
+    .footer-col a:hover { color: var(--accent); }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 30px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ─── CART TOAST ─── */
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: var(--accent);
+      color: var(--black);
+      padding: 14px 22px;
+      border-radius: var(--radius-lg);
+      font-weight: 700;
+      font-size: 13px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      .section-wrap { padding: 0 20px; }
+      .footer-top { grid-template-columns: 1fr; gap: 30px; }
+      .section-title { font-size: 48px; }
+      .category-tabs { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="announcement">🔥 Free shipping on orders over P3,000 — Limited time offer</div>
+
+  <header>
+    <a href="#" class="logo">GITH<span>.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#Home">Home</a></li>
+        <li><a href="#Products">Shop</a></li>
+        <li><a href="#About">About</a></li>
+        <li><a href="#Contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="search-wrap">
+        <input type="text" placeholder="Search products…" id="searchInput">
+        <button>🔍</button>
+      </div>
+      <div class="auth-links">
+        <a href="signup.html">Signup</a>
+        <span class="divider">/</span>
+        <a href="login.html">Login</a>
+      </div>
+      <button class="cart-btn" onclick="openCart()">
+        🛍 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-tag">New Season · SS 2025</p>
+      <h2>WEAR<br><em>DIFFERENT</em></h2>
+      <p>Premium streetwear built for those who move with intention. Limited drops, zero compromise.</p>
+      <a href="#Products" class="hero-cta">Shop the Collection</a>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="Products">
+    <div class="section-wrap">
+      <div class="section-header">
+        <h2 class="section-title">DROP<span>.</span><br>SEASON</h2>
+        <div class="category-tabs">
+          <button class="tab-btn active" onclick="filterCategory('all', this)">All</button>
+          <button class="tab-btn" onclick="filterCategory('shirts', this)">Shirts</button>
+          <button class="tab-btn" onclick="filterCategory('shoes', this)">Shoes</button>
+          <button class="tab-btn" onclick="filterCategory('pants', this)">Pants</button>
+        </div>
+      </div>
+
+      <!-- SHIRTS -->
+      <div id="shirts" class="category-group">
+        <div class="product-grid">
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/nike tech.jpg" alt="Nike Tech" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Nike+Tech'">
+              <span class="product-badge new">New</span>
+            </div>
+            <div class="product-info">
+              <p class="product-name">Nike Tech</p>
+              <div class="product-meta">
+                <span class="product-price">P2,100</span>
+                <button class="add-btn" onclick="addToCart(this, 'Nike Tech', 2100)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/essentails.jpg" alt="Essentials" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Essentials'">
+            </div>
+            <div class="product-info">
+              <p class="product-name">Essentials</p>
+              <div class="product-meta">
+                <span class="product-price">P1,850</span>
+                <button class="add-btn" onclick="addToCart(this, 'Essentials', 1850)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/shirt.jpg" alt="Shirt" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Shirt'">
+            </div>
+            <div class="product-info">
+              <p class="product-name">Shirt</p>
+              <div class="product-meta">
+                <span class="product-price">P1,250</span>
+                <button class="add-btn" onclick="addToCart(this, 'Shirt', 1250)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/p.jpg" alt="Cool Shirt" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Cool+Shirt'">
+              <span class="product-badge hot">Hot</span>
+            </div>
+            <div class="product-info">
+              <p class="product-name">Cool Shirt</p>
+              <div class="product-meta">
+                <span class="product-price">P1,480</span>
+                <button class="add-btn" onclick="addToCart(this, 'Cool Shirt', 1480)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/chrome heart.jpg" alt="Chrome Heart" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Chrome+Heart'">
+              <span class="product-badge new">New</span>
+            </div>
+            <div class="product-info">
+              <p class="product-name">Chrome Heart</p>
+              <div class="product-meta">
+                <span class="product-price">P2,450</span>
+                <button class="add-btn" onclick="addToCart(this, 'Chrome Heart', 2450)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/v2 elite.jpg" alt="V2 Elite" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=V2+Elite'">
+            </div>
+            <div class="product-info">
+              <p class="product-name">V2 Elite</p>
+              <div class="product-meta">
+                <span class="product-price">P2,350</span>
+                <button class="add-btn" onclick="addToCart(this, 'V2 Elite', 2350)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/j.jpg" alt="Shitty Shirt" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Shirt'">
+            </div>
+            <div class="product-info">
+              <p class="product-name">Shitty Shirt</p>
+              <div class="product-meta">
+                <span class="product-price">P1,090</span>
+                <button class="add-btn" onclick="addToCart(this, 'Shitty Shirt', 1090)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card" data-cat="shirts">
+            <div class="product-img-wrap">
+              <img src="images/nike tech.jpg" alt="Nike Tech 2" onerror="this.src='https://placehold.co/400x530/1a1a1a/666666?text=Nike+Tech'">
+            </div>
+            <div class="product-info">
+              <p class="product-name">Nike Tech Alt</p>
+              <div class="product-meta">
+                <span class="product-price">P1,760</span>
+                <button class="add-btn" onclick="addToCart(this, 'Nike Tech Alt', 1760)">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- SHOES -->
+      <div id="shoes" class="category-group" style="display:none; margin-top: 32px;">
+        <div class="product-grid">
+          <div class="empty-state">
+            <div class="icon">👟</div>
+            <p>No shoes added yet — drop something fire here.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANTS -->
+      <div id="pants" class="category-group" style="display:none; margin-top: 32px;">
+        <div class="product-grid">
+          <div class="empty-state">
+            <div class="icon">👖</div>
+            <p>No pants added yet — lace up the drip.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <div class="info-strip">
+    <div class="section-wrap">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="ic">📦</div>
+          <h3>Fast Shipping</h3>
+          <p>Metro Manila delivery in 1–2 days</p>
+        </div>
+        <div class="info-card">
+          <div class="ic">🔄</div>
+          <h3>Easy Returns</h3>
+          <p>14-day hassle-free return policy</p>
+        </div>
+        <div class="info-card">
+          <div class="ic">✅</div>
+          <h3>100% Authentic</h3>
+          <p>Every piece is verified legit</p>
+        </div>
+        <div class="info-card">
+          <div class="ic">💬</div>
+          <h3>24/7 Support</h3>
+          <p>Hit us up anytime on all platforms</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME / ABOUT / CONTACT -->
+  <div class="section-wrap" style="padding-top: 80px; padding-bottom: 80px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px;">
+
+      <div id="Home" style="background: var(--off-black); border: 1px solid var(--mid); border-radius: var(--radius-lg); padding: 36px;">
+        <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px;">Welcome</p>
+        <h3 style="font-family: var(--font-display); font-size: 36px; margin-bottom: 12px; letter-spacing: 1px;">HOME.</h3>
+        <p style="color: var(--muted); font-size: 14px; font-weight: 400;">Welcome to GITH. — where the streets meet style. Browse our latest drops and find your next fit.</p>
+      </div>
+
+      <div id="About" style="background: var(--off-black); border: 1px solid var(--mid); border-radius: var(--radius-lg); padding: 36px;">
+        <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px;">Our Story</p>
+        <h3 style="font-family: var(--font-display); font-size: 36px; margin-bottom: 12px; letter-spacing: 1px;">ABOUT.</h3>
+        <p style="color: var(--muted); font-size: 14px; font-weight: 400;">Born in the streets, built for the culture. GITH curates premium pieces for those who value authenticity and quality above all else.</p>
+      </div>
+
+      <div id="Contact" style="background: var(--off-black); border: 1px solid var(--mid); border-radius: var(--radius-lg); padding: 36px;">
+        <p style="font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin-bottom: 10px;">Get in Touch</p>
+        <h3 style="font-family: var(--font-display); font-size: 36px; margin-bottom: 12px; letter-spacing: 1px;">CONTACT.</h3>
+        <p style="color: var(--muted); font-size: 14px; font-weight: 400;">Questions? Collabs? Custom orders? Slide into our DMs or drop us a message — we reply fast.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="logo">GITH<span style="color:var(--accent)">.</span></a>
+        <p>Premium streetwear for the culture. Limited drops. Zero compromise. All drip.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#Home">Home</a></li>
+          <li><a href="#Products">Shop</a></li>
+          <li><a href="#About">About</a></li>
+          <li><a href="#Contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="signup.html">Sign Up</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="#">My Orders</a></li>
+          <li><a href="#">Returns</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 GITH. All rights reserved.</span>
+      <span>Built different. 🤙</span>
+    </div>
+  </footer>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    let cartTotal = 0;
+
+    function addToCart(btn, name, price) {
+      if (btn.classList.contains('added')) return;
+      btn.classList.add('added');
+      btn.textContent = '✓ Added';
+      cartTotal++;
+      document.getElementById('cartCount').textContent = cartTotal;
+      showToast(`${name} added to cart!`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = '🛍 ' + msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function openCart() {
+      showToast(cartTotal === 0 ? 'Your cart is empty.' : `${cartTotal} item${cartTotal > 1 ? 's' : ''} in cart.`);
+    }
+
+    function filterCategory(cat, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const groups = { shirts: document.getElementById('shirts'), shoes: document.getElementById('shoes'), pants: document.getElementById('pants') };
+      if (cat === 'all') {
+        Object.values(groups).forEach(g => g.style.display = 'block');
+      } else {
+        Object.entries(groups).forEach(([k, g]) => g.style.display = k === cat ? 'block' : 'none');
+      }
+    }
+
+    // Search filter
+    document.getElementById('searchInput').addEventListener('input', function() {
+      const q = this.value.toLowerCase();
+      document.querySelectorAll('.product-card').forEach(card => {
+        const name = card.querySelector('.product-name').textContent.toLowerCase();
+        card.style.display = name.includes(q) ? '' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
